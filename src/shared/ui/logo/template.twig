@@ -1,0 +1,20 @@
+{% set width = width ?: 168 %}
+{% set height = height ?: 90 %}
+
+{% set baseClasses = ['logo'] %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<div class="{{ allClasses|join(" ") }}">
+  {%
+    include "@ui/icon/template.twig" with {
+    width: width,
+    height: height,
+    link: "logo",
+    }
+  %}
+</div>

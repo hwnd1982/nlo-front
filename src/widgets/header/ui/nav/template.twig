@@ -1,0 +1,34 @@
+{%
+  set links = [
+  {
+  href: "#",
+  text: "о нас",
+  },
+  {
+  href: "#",
+  text: "новости",
+  },
+  {
+  href: "#",
+  text: "события",
+  },
+  {
+  href: "#",
+  text: "авторы",
+  },
+  {
+  href: "#",
+  text: "контакты",
+  },
+  ]
+%}
+
+<nav class="header-nav">
+  <ul class="header-nav__list">
+    {% for link in links %}
+      <li class="header-nav__item">
+        <a href="{{link.href}}" class="header-nav__link">{{ link.text }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

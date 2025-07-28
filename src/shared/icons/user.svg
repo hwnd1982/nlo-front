@@ -1,0 +1,16 @@
+<svg
+  viewBox="0 0 32 32"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M6 21C6 19.3431 7.34315 18 9 18H23C24.6569 18 26 19.3431 26 21V32H6V21Z"
+    fill="currentColor"
+  />
+  <circle
+    cx="16"
+    cy="8"
+    r="7"
+    fill="currentColor"
+  />
+</svg>

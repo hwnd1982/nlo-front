@@ -1,0 +1,12 @@
+<header class="header js-header" data-fixed-block>
+  <div class="container header__container">
+    <div class="header__inner">
+      <p class="header__title">новое литературное обозрение</p>
+      {% include "./ui/burger/template.twig" with {} %}
+      {% include "@ui/logo/template.twig" %}
+      {% include "./ui/nav/template.twig" %}
+      {% include "./ui/search/template.twig" with {classNames: "header__search"} %}
+      {% include "./ui/tools/template.twig" %}
+    </div>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+<form action="/search" method="get" class="header-search">
+  <input type="text" class="header-search__input" name="search" data-name="search">
+  <button type="button" class="search__submit">
+    {%
+      include "@ui/icon/template.twig" with {
+      link: "search",
+      width: 32,
+      height: 32,
+      classNames: "icon--fill--none"
+      }
+    %}
+  </button>
+</form>
