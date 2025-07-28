@@ -73,10 +73,36 @@ const buildLoaders = (options: WebpackBuildOptions): webpack.Configuration["modu
         }
     };
 
-    const assetsLoader = {
-        test: /\.(png|jpg|jpeg|gif)$/i,
-        type: "asset/resource",
-    };
+const assetsLoader = {
+  test: /\.(png|jpe?g|gif)$/i,
+  oneOf: [
+    {
+      resourceQuery: /original/,
+      type: 'asset/resource',
+      generator: {
+        filename: 'assets/images/[name][ext]'
+      }
+    },
+    
+    {
+      use: [
+        {
+          loader: 'responsive-loader',
+          options: {
+            adapter: require('responsive-loader/sharp'),
+            format: 'webp',
+            outputPath: 'assets/images/',
+            name: '[name]-[width].[ext]',
+            sizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+            placeholder: false,
+            quality: 85,
+            skip: options.isDev // Генерируем WebP только в production
+          }
+        }
+      ]
+    }
+  ]
+};
 
     const loaders: webpack.Configuration["module"]["rules"] = [
         assetsLoader,

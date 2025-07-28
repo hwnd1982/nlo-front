@@ -3,10 +3,12 @@ import webpack from "webpack";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import SvgChunkWebpackPlugin from "svg-chunk-webpack-plugin";
+import { WebpHtmlPlugin } from './plugins/WebpHtmlPlugin';
 import path from "path";
 import fs from "fs";
 import CopyPlugin from "copy-webpack-plugin";
 import  Dotenv from 'dotenv-webpack';
+import { OriginalImagesPlugin } from "./plugins/OriginalImagesPlugin";
 
 const buildPlugins = (options: WebpackBuildOptions): webpack.Configuration["plugins"] => {
     const { paths, isDev } = options;
@@ -62,6 +64,8 @@ const buildPlugins = (options: WebpackBuildOptions): webpack.Configuration["plug
                 },
             },
         }),
+        new OriginalImagesPlugin({ isDev: options.isDev }),
+        new WebpHtmlPlugin(),
         new CopyPlugin({
             patterns: [
                 {
