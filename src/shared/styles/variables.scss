@@ -1,28 +1,35 @@
 @use "mixins" as *;
 
-$prime: #7BB899;
-$prime-600: #7BB89999;
-$text: #1F2020;
-$text-300: #1F20204C;
-$text-700: #1F2020B2;
-$dark: #202020;
+$bg: #f5f4ef;
+
 $black: #000000;
-$black-100: #00000019;
+$black-800: #000000cc;
+$black-750: #000000bf;
+$black-700: #000000b2;
+$black-600: #00000099;
+$black-500: #0000007f;
 $black-400: #00000066;
-$black-700: #000000B2;
-$light: #ffffff;
-$light-200: #ffffff33;
-$light-600: #ffffff99;
-$light-900: #ffffffE5;
-$ui: #F2F2F2;
-$bread-crumb: #C4C4C4; 
+$icon: #a4a4a0;
+
+$ui: #d9d9d9;
+$bg-ui: #c4c4c4;
+
+$white: #ffffff;
+$yellow: #ffbe00;
+$off: #c3f6ff;
+$green-light: #c5ffc2;
+$green: #0db14b;
+
+$prime: #0db14b;
+$text: #000000;
 $transp: #fff0;
 
-$transition: .4s ease-in-out;
-$transition-duration: .4s;
+$transition: 0.4s ease-in-out;
+$transition-duration: 0.4s;
 
-$xl: 1440px;
-$lg: 1024px;
+$xxl: 1440px;
+$xl: 1200px;
+$lg: 992px;
 $md: 768px;
 $sm: 568px;
 $xs: 390px;

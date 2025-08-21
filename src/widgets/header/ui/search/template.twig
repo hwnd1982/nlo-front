@@ -1,13 +1,32 @@
-<form action="/search" method="get" class="header-search">
-  <input type="text" class="header-search__input" name="search" data-name="search">
-  <button type="button" class="search__submit">
+<div class="header__search js-header-search">
+  {%
+    include "@ui/button-icon/template.twig" with {
+    link: "search",
+    classNames: "header__search-trigger js-header-search-trigger",
+    iconProps: {
+    width: 32,
+    height: 32,
+    }
+    } only
+  %}
+  <form action="/search" method="get" class="header__search-form header-search js-header-search-form">
+    <input
+      type="text"
+      placeholder="поиск"
+      class="header-search__input js-header-search-input"
+      name="search"
+      data-name="search"
+    >
     {%
-      include "@ui/icon/template.twig" with {
+      include "@ui/button-icon/template.twig" with {
       link: "search",
-      width: 32,
-      height: 32,
-      classNames: "icon--fill--none"
+      iconProps: {
+      width: 40,
+      height: 40,
+      },
+      classNames: "header-search__submit js-header-search-submit",
+      type: "submit"
       }
     %}
-  </button>
-</form>
+  </form>
+</div>

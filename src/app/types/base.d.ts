@@ -1,4 +1,4 @@
-import { IStore } from '@app/store';
+import { IStore } from "@app/store";
 
 export interface IWindowEndpoints {}
 

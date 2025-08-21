@@ -15,6 +15,6 @@ export const initDefineScrollDirection = () => {
       }
 
       previousY = scrollY;
-    }, 10),
+    }, 10)
   );
 };

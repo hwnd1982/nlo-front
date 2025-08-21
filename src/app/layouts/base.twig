@@ -49,8 +49,10 @@
   <body>
     <div class="page-content">
       {% include "@widgets/header/template.twig" %}
+      {% include "@widgets/nav/template.twig" %}
 
-      {% block breadCrumb %}{% endblock %}
+      {% block breadCrumb -%}
+      {%- endblock %}
 
       <main class="{% block classNameMain %}{% endblock %}">
         {% block content %}

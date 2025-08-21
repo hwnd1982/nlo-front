@@ -1,0 +1,41 @@
+{%
+  set list = [
+  {
+  icon: "youtube",
+  fill: "#FE111A",
+  color: "#FFFFFF",
+  },
+  {
+  icon: "telegram",
+  fill: "#2CA5E0",
+  color: "#FFFFFF",
+  },
+  {
+  icon: "vk",
+  fill: "#0077FF",
+  color: "#FFFFFF",
+  },
+  {
+  icon: "dzen",
+  fill: "#FFFFFF",
+  color: "#000000",
+  },
+  ]
+%}
+
+<ul class="social">
+  {% for item in list %}
+    <li class="social__item">
+      <a href="#{{ item.icon }}" class="social__link" style="--fill: {{ item.fill }}; --color: {{ item.color }};">
+        {%
+          include "@ui/icon/template.twig" with {
+          width: 40,
+          height: 40,
+          link: item.icon,
+          fill: true,
+          }
+        %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

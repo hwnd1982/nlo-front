@@ -1,14 +1,31 @@
 <div class="header-tools">
-  {%
-    include "@ui/button-icon/template.twig" with {
-    link: "basket",
-    href: "#",
-    }
-  %}
-  {%
-    include "@ui/button-icon/template.twig" with {
-    link: "user",
-    href: "#",
-    }
-  %}
+  <div class="header-tools__item">
+    {%
+      include "@ui/button-icon/template.twig" with {
+      link: "basket",
+      href: "#",
+      classNames: "header-tools__link js-header-basket",
+      iconProps: {
+      width: 30,
+      height: 30,
+      fill: true,
+      }
+      }
+    %}
+    <p class="header-tools__count js-header-basket-count">25</p>
+  </div>
+  <div class="header-tools__item">
+    {%
+      include "@ui/button-icon/template.twig" with {
+      link: "user",
+      href: "#",
+      classNames: "header-tools__link js-header-profile",
+      iconProps: {
+      width: 30,
+      height: 30,
+      fill: true,
+      }
+      }
+    %}
+  </div>
 </div>

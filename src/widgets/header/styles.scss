@@ -1,184 +1,288 @@
 .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 3.6rem 0;
-  z-index: 99;
-  background-color: $light;
-  transition: all $transition, padding 0s, z-index 0s $transition-duration;
-  
+  padding-bottom: 1.6rem;
 
-  @include breakpoint-down($lg) {
-    padding: 2rem 0;
+  @include breakpoint-down($md) {
+    padding-top: 5rem;
   }
 
-  &._show {
-    z-index: 1060;
-    transition: all $transition, padding 0s, z-index 0s;
+  &__container {
   }
 
-  &._scroll {
-    box-shadow: .2rem .2rem 1rem 1rem $text-300;
-
-    @include breakpoint-up($lg) {
-      background-color: $light-900;
-      transform: translateY(-3.2rem);
-    }
-  }
-  
   &__inner {
     display: grid;
-    grid-template-columns: 28rem 1fr  max-content;
-    gap: 2.4rem;
-    align-items: center;
-    transition: $transition;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-areas: ". . . . top" "logo logo nav nav tools";
+    grid-auto-rows: 6rem;
+    gap: .8rem 2rem;
 
     @include breakpoint-down($xl) {
-      grid-template-columns: 18rem 1fr  max-content;
+      grid-template-areas: ". . . top top" "logo logo nav nav tools";
     }
 
-    @include breakpoint-down($lg) {
-      grid-template-columns: max-content 1fr  max-content;
-    }
-  }
-
-  ._scroll &__inner {
-    @include breakpoint-up($lg) {
-      transform: translateY(1.6rem);
-    }
-  }
-
-  &__burger.burger {
-    position: relative;
-    z-index: 1;
-
-    @include breakpoint-up($lg) {
-      display: none;
-    }
-  }
-
-  &__logo {
-    @include breakpoint-down($lg) {
-      justify-self: center;
-    }
-  }
-
-  &__content-wrapper {
-    @include breakpoint-down($lg) {
-      display: none;
+    @include breakpoint-down($md) {
+      grid-template-columns: 2fr repeat(2, 1fr);
+      grid-auto-rows: 3rem max-content;
+      gap: 2.2rem 0;
+      grid-template-areas: "logo . top" "logo burger tools";
     }
   }
 
   &__menu {
-    display: grid;
-    grid-template-columns: max-content 1fr  28rem;
-    gap: 2.4rem;
-
-    @include breakpoint-down($xl) {
-      grid-template-columns: max-content 1fr  18rem;
+    @include breakpoint-up($md) {
+      display: contents;
     }
 
-    @include breakpoint-down($lg) {
+    @include breakpoint-down($md) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: grid;
       grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: max-content;
-      grid-auto-rows: 1fr;
+      gap: 1.6rem 2rem;
+      padding: 15.6rem 1rem 3.4rem;
+      background-color: $white;
+      z-index: 5;
+      
+      opacity: 0;
+      pointer-events: none;
+      transition: .4s ease-in-out;
+    }
+  }
+
+  .burger.is-open ~ &__menu {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  &__local {
+    display: flex;
+    align-items: center;
+    gap: 2.4rem;
+    grid-area: top;
+    justify-self: end;
+    z-index: 1;
+
+    &-link {
+      font-weight: 700;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+      color: $black-600;
+
+      &.is-active {
+        color: $black;
+      }
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 3.2rem;
+    grid-area: top;
+    max-width: max-content;
+
+    @include breakpoint-down($xl) {
+      padding-left: 3rem;
+    }
+
+    @include breakpoint-down($md) {
+      display: contents;
+    }
+
+    &-link {
+      font-size: 1.6rem;
+      color: $black-600;
+      order: 1;
+
+      @include breakpoint-down($md) {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        font-size: 1.8rem;
+        color: $black;
+
+        &::after {
+          content: "";
+          width: 100%;
+          height: 1rem;
+          background-color: $black;
+        }
+
+        &--mobile--hidden {
+          display: none;
+        }
+      }
+
+    }
+  }
+
+  &__search {
+    width: 100%;
+
+    @include breakpoint-down($xl) {
+      position: relative;
+
+      & > &-form {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 47rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: $transition;
+        transform: translateX(0.8rem);
+      }
+
+      &-trigger.is-show ~ &-form {
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+
+    @include breakpoint-down($md) {
+      grid-column: span 2;
+      order: 2;
+      margin-top: 0.4rem;
+      
+
+      & > &-form {
+        position: relative;
+        transform: none;
+        opacity: 1;
+        width: 100%;
+        pointer-events: all;
+      }
+
+      & .header-search__input {
+        background-color: $bg;
+      }
+    }
+
+    &-trigger.button-icon {
+      display: none;
+
+      @include breakpoint-down($xl) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.4rem;
+        width: 4rem;
+        height: 4rem;
+        padding: 0;
+
+        .icon {
+          width: 3.2rem;
+          height: 3.2rem;
+        }
+      }
+
+      @include breakpoint-down($md) {
+        display: none;
+      }
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    grid-area: logo;
+
+    @include breakpoint-down($xl) {
+      align-items: flex-end;
+    }
+
+    @include breakpoint-down($md) {
+      z-index: 6;
+    }
+
+    & .icon {
+      width: 16.8rem;
+      height: 9rem;
+      margin: -1.6rem 0;
+
+      @include breakpoint-down($xl) {
+        margin-bottom: 0;
+        margin-top: -3.2rem;
+      }
+
+      @include breakpoint-down($md) {
+        width: 12.4rem;
+        height: 6.6rem;
+        margin: 0;
+      }
     }
   }
 
   &__nav {
-    align-self: center;
-
-    @include breakpoint-down($lg) {
-      grid-row: span 2;
-    }
-  }
-
-  &__call {
-    display: flex;
-    justify-content: flex-end;
-    align-self: center;
-    gap: 0.2rem;
-  }
-
-  &__link {
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    color: $text;
-
-    @include hover {
-      color: $prime;
-    }
-  }
-
-  &__callback {
-    font-size: 1.4rem;
-    line-height: 1;
-    border: none;
-    background-color: $transp;
-    padding: 0;
-    color: $text-300;
-
-    @include hover {
-      color: $prime;
-    }
-  }
-
-  &__colunm {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    
-  }
-
-  &__tools {
     display: flex;
     align-items: center;
-    align-self: center;
-    gap: 2.4rem;
-    max-width: 24rem;
-    justify-self: end;
+    gap: 2rem;
+    grid-area: nav;
 
-    @include breakpoint-down($lg) {
-      align-self: start;
-      justify-self: end;
-    }
+    @include breakpoint-down($md) {
+      display: contents;
 
-    .button-icon {
-      @include hover {
-        transform: scale(1.15);
+      & .header-nav, & .header-nav__list {
+        display: contents;
+      }
+
+      & .header-nav__link {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+
+        &::after {
+          content: "";
+          width: 100%;
+          height: 1rem;
+          background-color: $black;
+        }
       }
     }
   }
-    
 
-  &__cart {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    min-width: 2.4rem;
-    height: 2.4rem;
-    font-weight: 500;
-    font-size: 1.2rem;
-    line-height: 1;
-    border-radius: 4rem;
-    background-color: $prime;
-    box-shadow: 0 0 0 1px $prime inset;
-    border: none;
+  &__tools {
+    grid-area: tools;
+    justify-self: end;
+    align-self: center;
+    z-index: 6;
+  }
 
-    @include hover {
-      background-color: $light;
+  &__burger.is-open ~ &__tools .header-tools__count {
+    opacity: 0;
+  }
+
+  &__title {
+    font-weight: 400;
+    font-size: 2rem;
+    color: $black-500;
+    margin: 0 3.8rem 0 0;
+
+    @include breakpoint-down($xl) {
+      font-size: 1.6rem;
+      max-width: 14.5rem;
+      margin-right: 2.8rem;
     }
 
-    @include breakpoint-down($lg) {
-      pointer-events: none;
+    @include breakpoint-down($md) {
+      display: none;
+    }
+  }
+
+  &__burger.burger {
+    @include breakpoint-up($md) {
+      display: none;
     }
 
-    @include breakpoint-down($lg) {
-      pointer-events: all;
+    @include breakpoint-down($md) {
+      align-self: end;
+      grid-area: burger;
+      transform: translateX(-0.8rem);
+      height: 2.4rem;
+      // margin: -0.4rem 0;
+      z-index: 10;
     }
   }
 }

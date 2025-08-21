@@ -1,10 +1,9 @@
 @use "@styles/mixins" as *;
 @use "@styles/variables" as *;
 
-@include font-face("Inter", "Inter/Inter-Light", 300);
-@include font-face("Inter", "Inter/Inter-Medium", 500);
-@include font-face("Inter", "Inter/Inter-Regular", 400);
-@include font-face("Inter", "Inter/Inter-SemiBold", 600);
+@include font-face("TTInterphasesProTrial", "TTInterphasesProTrial/TTInterphasesProTrial-Regular", 400);
+@include font-face("TTInterphasesProTrial", "TTInterphasesProTrial/TTInterphasesProTrial-Medium", 500);
+@include font-face("TTInterphasesProTrial", "TTInterphasesProTrial/TTInterphasesProTrial-Bold", 700);
 
 * {
   box-sizing: border-box;
@@ -14,35 +13,46 @@ html {
   font-size: calc(100vw / 1920 * 10);
 
   @include breakpoint-down($xl) {
-    font-size: calc(100vw / 1280 * 10);
+    font-size: calc(100vw / 1024 * 10);
   }
 
-  @include breakpoint-down($lg) {
-    font-size: calc(100vw / 992 * 10);
-  }
-
+  // @include breakpoint-down($lg) {
+  //   font-size: calc(100vw / 992 * 10);
+  // }
+  
   @include breakpoint-down($md) {
     font-size: calc(100vw / 375 * 10);
   }
 }
 
 body {
-  font-family: Inter, sans-serif;
+  font-family: TTInterphasesProTrial, sans-serif;
   font-size: 1.6rem;
   font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
-  color: $dark;
-  background-color: $light;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  color: $text;
+  background-color: $bg;
   margin: 0;
 }
 
-button {
-  font-family: Inter, sans-serif;
+a {
+  color: $text;
+  text-decoration: none;
+
+  @include hover {
+    color: $green;
+  }
 }
 
-input, textarea {
-  font-family: Inter, sans-serif;
+button {
+  font-family: TTInterphasesProTrial, sans-serif;
+}
+
+input,
+textarea {
+  font-family: TTInterphasesProTrial, sans-serif;
   font-size: 1.6rem;
   font-weight: 400;
   line-height: 1.5;
@@ -51,7 +61,7 @@ input, textarea {
 .page-content {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;  
+  min-height: 100dvh;
 }
 .main {
   flex-grow: 1;
@@ -66,5 +76,17 @@ input, textarea {
   @include breakpoint-down($xl) {
     padding-right: 1rem;
     padding-left: 1rem;
+  }
+}
+
+.md-hidden {
+  @include breakpoint-down($md) {
+    display: none;
+  }
+}
+
+.md-showen {
+  @include breakpoint-up($md) {
+    display: none;
   }
 }

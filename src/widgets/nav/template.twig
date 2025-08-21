@@ -1,0 +1,100 @@
+{% set subjects %}
+{% include "./ui/nav-subjects/template.twig" with { classNames: "nav__subjects" } only %}
+{% endset %}
+
+{%
+  set main = [
+  { content: "книги", list: [
+  { content: "бестселлеры", href: "#" },
+  { content: "новинки", href: "#" },
+  { content: "скоро", href: "#" },
+  { content: "предзаказ", href: "#" },
+  { content: "все книги", href: "#all" },
+  ],
+  },
+  { content: "серии", list: [
+  { content: "Библиотека журнала “Неприкосновенный запас”", href: "#" },
+  { content: "Новая поэзия", href: "#" },
+  { content: "Библиотека журнала “Теория моды”", href: "#" },
+  { content: "Очерки визуальности", href: "#" },
+  { content: "Historia mundi", href: "#" },
+  { content: "Переписка", href: "#" },
+  { content: "Historia rossica", href: "#" },
+  { content: "Письма русского путешественника", href: "#" },
+  { content: "Studia religiosa", href: "#" },
+  { content: "Поэзия русской диаспоры", href: "#" },
+  { content: "Studia urbanica", href: "#"},
+  { content: "Психоаналитический ежегодник", href: "#" },
+  { content: "Гендерные исследования", href: "#" },
+  { content: "Россия в мемуарах", href: "#" },
+  { content: "Драма", href: "#" },
+  { content: "Сказки НЛО", href: "#" },
+  { content: "Интеллектуальная история", href: "#" },
+  { content: "Собрания сочинений", href: "#" },
+  { content: "История науки", href: "#" },
+  { content: "Современное европейское письмо: Польша, Венгрия, Чехия", href: "#" },
+  { content: "Кинотексты", href: "#" },
+  { content: "Театральная серия", href: "#" },
+  { content: "Критика и эссеистика", href: "#" },
+  { content: "Художественная словесность", href: "#" },
+  { content: "Культура повседневности", href: "#" },
+  { content: "Что такое Россия", href: "#" },
+  { content: "Либерал.ру", href: "#" },
+  { content: "Энциклопедии и справочники", href: "#" },
+  { content: "Научная библиотека", href: "#" },
+  { content: "все серии", href: "#all" },
+  ], mode: "series",
+  },
+  { content: "журналы", list: [
+  { content: "Новое литературное обозрение", href: "#" },
+  { content: "Неприкосновенный запас", href: "#" },
+  { content: "Теория моды", href: "#" },
+  { content: "все журналы", href: "#all" },
+  ],
+  },
+  { content: "подкасты", list: [
+  { content: "История идей", href: "#" },
+  { content: "Антропология культуры", href: "#" },
+  { content: "Художественная рецепция", href: "#" },
+  { content: "все подкасты", href: "#all" },
+  ],
+  },
+  { block: subjects },
+  { content: 'рекомендации  <span class="md-hidden">нло</span>', href: "#" },
+  ]
+%}
+
+<div class="nav">
+  <div class="nav__container container">
+    <div class="nav__inner">
+      {% for item in main %}
+        {% if loop.index is odd %}
+          <div class="nav__row">
+        {% endif %}
+        {% if item.list is defined %}
+          {%
+            include "./ui/nav-dropbox/template.twig" with {
+            content: item.content,
+            list: item.list,
+            classNames: "nav__item",
+            mode: item.mode,
+            } only
+          %}
+          {% elseif item.block is defined %}
+          {{ item.block }}
+        {% else %}
+          {%
+            include "./ui/nav-link/template.twig" with {
+            content: item.content,
+            href: item.href,
+            classNames: "nav__item",
+            } only
+          %}
+        {% endif %}
+        {% if loop.index is even or loop.last %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

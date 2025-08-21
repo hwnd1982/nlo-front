@@ -1,0 +1,62 @@
+.nav-subjects {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2rem;
+
+  @include breakpoint-down($md) {
+    grid-template-columns: 100%;
+  }
+
+  &__title {
+    font-family: Georgia, sans-serif;
+    font-size: 3.2rem;
+    letter-spacing: 0;
+    align-self: center;
+    margin: 0;
+
+    @include breakpoint-down($md) {
+      display: none;
+    }
+  }
+
+  &__column {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 1rem;
+
+    @include breakpoint-down($md) {
+      &:not(:last-child) {
+        gap: 0;
+      }
+
+      &:last-child {
+        background-color: $white;
+        padding: 0 1rem 1rem;
+      }
+    }
+  }
+
+  &__item:not(.nav-dropbox) {
+    @include breakpoint-down($md) {
+      background-color: #fff;
+      // padding: 0 1rem 1rem;
+    }
+  }
+
+  & > .nav-dropbox__head {
+    @include breakpoint-up($md) {
+      display: none;
+    }
+  }
+
+  & > .nav-dropbox__wrapper {
+    @include breakpoint-up($md) {
+      display: contents;
+      pointer-events: all;
+    }
+
+    @include breakpoint-down($md) {
+      background-color: $bg;
+    }
+  }
+}

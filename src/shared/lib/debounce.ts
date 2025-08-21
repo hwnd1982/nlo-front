@@ -5,4 +5,4 @@ export const debounce = (fn: (...args: any[]) => void, delay: number) => {
     clearTimeout(timeoutId);
     timeoutId = setTimeout(fn, delay, ...args);
   };
-}
+};

@@ -14,15 +14,11 @@ export type OpenCustomModalProps = {
 export function openCustomModal(props: OpenCustomModalProps) {
   const { title, description, button, html, confirm } = props;
 
-  const customModal = document.querySelector<ModalElement>(
-    `[data-modal-id="custom-modal"].js-modal`,
-  );
+  const customModal = document.querySelector<ModalElement>(`[data-modal-id="custom-modal"].js-modal`);
 
   if (!customModal) return;
 
-  const contentCustomModal = customModal.querySelector<HTMLElement>(
-    ".js-modal-body",
-  );
+  const contentCustomModal = customModal.querySelector<HTMLElement>(".js-modal-body");
 
   if (!contentCustomModal) return;
 

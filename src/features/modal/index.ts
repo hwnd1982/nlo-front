@@ -24,7 +24,7 @@ export type ModalElement = HTMLDivElement & {
   addEventListener<K extends keyof ModalEventMap>(
     type: K,
     listener: (this: ModalEventMap, event: ModalEventMap[K]) => void,
-    options?: boolean | AddEventListenerOptions,
+    options?: boolean | AddEventListenerOptions
   ): void;
 };
 
@@ -39,9 +39,7 @@ export class Modal {
     if (element.classList.contains(states.init)) return;
 
     this.element = element;
-    this.touchHandle = this.element.querySelector<HTMLElement>(
-      ".js-modal-window > .js-modal-touch-handler",
-    );
+    this.touchHandle = this.element.querySelector<HTMLElement>(".js-modal-window > .js-modal-touch-handler");
 
     this.init();
   }
@@ -68,7 +66,7 @@ export class Modal {
 
   public initTriggers = () => {
     const triggers = document.querySelectorAll<HTMLElement>(
-      `[data-modal-id="${this.id}"].js-modal-trigger:not(.${states.init})`,
+      `[data-modal-id="${this.id}"].js-modal-trigger:not(.${states.init})`
     );
 
     this.element.addEventListener("click", this.handleLinkClick);
@@ -77,14 +75,10 @@ export class Modal {
     });
   };
 
-  public open = (
-    props: { onAfterTransition?: () => void; target?: Element | null } = {},
-  ) => {
+  public open = (props: { onAfterTransition?: () => void; target?: Element | null } = {}) => {
     const { onAfterTransition = undefined } = props;
 
-    this.element.dispatchEvent(
-      new CustomEvent("beforeOpen", { detail: { trigger: props.target } }),
-    );
+    this.element.dispatchEvent(new CustomEvent("beforeOpen", { detail: { trigger: props.target } }));
 
     document.addEventListener("keydown", this.handleDocumentKeyDown);
 
@@ -98,17 +92,13 @@ export class Modal {
       }, getTransitionDuration(this.element));
     }
 
-    
-
-    this.element.dispatchEvent(
-      new CustomEvent("open", { detail: { trigger: props.target } }),
-    );
+    this.element.dispatchEvent(new CustomEvent("open", { detail: { trigger: props.target } }));
   };
 
   public close = (
     props: {
       onAfterTransition?: () => void;
-    } = {},
+    } = {}
   ) => {
     const { onAfterTransition = undefined } = props;
 
@@ -146,9 +136,7 @@ export class Modal {
           }
         }
 
-        const el = document.querySelector<HTMLElement>(
-          link.getAttribute("href").slice(1).trim(),
-        );
+        const el = document.querySelector<HTMLElement>(link.getAttribute("href").slice(1).trim());
 
         if (el) {
           smoothScrollToElement(el);
@@ -195,9 +183,7 @@ export class Modal {
 export const initModals = () => {
   window.store.modals = [];
 
-  const modals = document.querySelectorAll<HTMLDivElement>(
-    `.js-modal:not(.${states.init})`,
-  );
+  const modals = document.querySelectorAll<HTMLDivElement>(`.js-modal:not(.${states.init})`);
 
   modals.forEach((modal) => {
     const modalInstance = new Modal(modal);
@@ -214,9 +200,7 @@ export const initModals = () => {
       }
     });
     modalInstance.element.addEventListener("close", () => {
-      window.store.modals = window.store.modals.filter(
-        (instance) => instance.id !== modalInstance.id,
-      );
+      window.store.modals = window.store.modals.filter((instance) => instance.id !== modalInstance.id);
 
       if (window.store.modals.length === 0) {
         window.store.scrollbar?.show();
@@ -227,22 +211,20 @@ export const initModals = () => {
   window.store.modal = {
     openById: openModalById,
     closeById: closeModalById,
-    openCustom: openCustomModal
-  }
+    openCustom: openCustomModal,
+  };
 };
 
 export type ModalMethods = {
   openById: (id: string) => void;
   closeById: (id: string) => void;
   openCustom: (props: OpenCustomModalProps) => void;
-}
+};
 
 export function openModalById(id: string) {
   if (!id) return;
 
-  const modal = document.querySelector<ModalElement>(
-    `[data-modal-id=${id}].js-modal`,
-  );
+  const modal = document.querySelector<ModalElement>(`[data-modal-id=${id}].js-modal`);
 
   if (!modal) return;
 
@@ -252,9 +234,7 @@ export function openModalById(id: string) {
 export function closeModalById(id: string) {
   if (!id) return;
 
-  const modal = document.querySelector<ModalElement>(
-    `[data-modal-id=${id}].js-modal`,
-  );
+  const modal = document.querySelector<ModalElement>(`[data-modal-id=${id}].js-modal`);
 
   if (!modal) return;
 

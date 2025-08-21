@@ -1,5 +1,5 @@
-$hover-screen: 1024px;
-$hover-transition: .4s ease-in-out;
+$hover-screen: 768px;
+$hover-transition: 0.4s ease-in-out;
 
 @mixin font-face($family, $src, $weight: 400, $style: normal, $display: swap) {
   @font-face {

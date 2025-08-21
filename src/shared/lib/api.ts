@@ -23,7 +23,7 @@ export async function sendRequest<R = void, D = void>(
   url: string,
   body?: D,
   method?: "post" | "get",
-  init?: AxiosRequestConfig<D>,
+  init?: AxiosRequestConfig<D>
 ): Promise<AxiosResponse<IBaseResponse<R>, any>> {
   return axios[method ?? "post"](url, body, {
     headers: {

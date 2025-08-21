@@ -10,4 +10,4 @@ export const throttle = <T = unknown>(fn: (...args: T[]) => void, delay: number)
 
     fn(...args);
   };
-}
+};

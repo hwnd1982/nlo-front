@@ -1,0 +1,55 @@
+{% set list = []|merge(list) %}
+{% set id = id ?: "" %}
+{% set mode = mode ?: "" %}
+{% set line = line ?: "horizontal" %}
+{% set content = content ?: '' %}
+
+{% set baseClasses = ['nav-dropbox', 'js-dropbox'] %}
+{% if mode is defined and mode %}
+  {% set baseClasses = baseClasses|merge(['nav-dropbox--mode--' ~ mode]) %}
+{% endif %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<div class="{{ allClasses|join(" ") }}">
+  {%
+    include "../nav-link/template.twig" with {
+    content: content,
+    line: line,
+    color: color,
+    classNames: "nav-dropbox__head js-dropbox-trigger",
+    attributes: id ? "id=" ~ id : "",
+    } only
+  %}
+  <div class="nav-dropbox__wrapper js-dropbox-content">
+    <ul class="nav-dropbox__list">
+      {% for item in list %}
+        <li class="nav-dropbox__item">
+          {%
+            include "../nav-link/template.twig" with {
+            href: item.href,
+            content: item.content,
+            line: "vertical",
+            color: "yellow",
+            } only
+          %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% if id %}
+    <label for="#{{ id }}" class="nav-dropbox__md-close md-showen">
+      {%
+        include "@ui/icon/template.twig" with {
+        link: "dropdown",
+        width: 12,
+        heigth: 12,
+        } only
+      %}
+    </label>
+  {% endif %}
+</div>

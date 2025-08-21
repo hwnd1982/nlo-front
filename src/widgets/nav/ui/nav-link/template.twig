@@ -1,0 +1,37 @@
+{% set tag = href ? 'a' : 'button' %}
+{% set line = line ?: 'horizontal' %}
+{% set content = content ?: '' %}
+{% set attributes = attributes ?: "" %}
+
+{% set baseClasses = ['nav-link'] %}
+{% if line is defined and line %}
+  {% set baseClasses = baseClasses|merge(['nav-link--line--' ~ line]) %}
+{% endif %}
+{% if color is defined and color %}
+  {% set baseClasses = baseClasses|merge(['nav-link--color--' ~ color]) %}
+{% endif %}
+
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<{{ tag }}
+  class="{{ allClasses|join(" ") }}"
+  {{ href ? "href=" ~ href }}
+  {{ tag == "button" ? "type=" ~ tag }}
+  {{ attributes }}
+>
+  <span>{{ content }}</span>
+  {% if tag == "button" %}
+    {%
+      include "@ui/icon/template.twig" with {
+      link: "dropdown",
+      width: 12,
+      heigth: 12,
+      }
+    %}
+  {% endif %}
+</{{ tag }}>

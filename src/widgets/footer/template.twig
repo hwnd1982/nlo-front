@@ -1,6 +1,71 @@
 <footer class="footer">
   <div class="container footer__container">
-      {% include "@ui/logo/template.twig" %}
+      <div class="footer__logo">
+        <p class="footer__title">новое литературное обозрение</p>
+        {% include "@ui/logo/template.twig" %}
+      </div>
+
+      <ul class="footer__nav">
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Книги</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Серии</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Журналы</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Подкасты</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Авторы</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">События</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Новости</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Рекомендации</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">О нас</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Магазины</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Контакты</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Вопрос-ответ</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Покупателю</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Авторам</a>
+        </li>
+        <li class="footer__nav-item">
+          <a href="#" class="footer__nav-link">Карта сайта</a>
+        </li>
+      </ul>
+
+      <div class="footer__contacts">
+        <a href="tel:+74952299103" class="footer__phone-link">+7 (495) 229-91-03</a>
+        <a href="mailto:info@nlobooks.ru" class="footer__email-link">info@nlobooks.ru</a>
+        {% include "@ui/social/template.twig" %}
+        
+      </div>
+
+      <p class="footer__map">
+        <span class="footer__map-label">Книги и журналы НЛО можно купить в магазинах:</span>
+        <a class="footer__map-link" href="https://yandex.ru/maps/?um=constructor:16505210291dfe97205cfa2a0207115ec36b18d2fed00fd3dd08001868c3c7f9&source=constructorStatic" target="_blank"><img width="260" height="100" class="lazy" data-src="https://api-maps.yandex.ru/services/constructor/1.0/static/?um=constructor:16505210291dfe97205cfa2a0207115ec36b18d2fed00fd3dd08001868c3c7f9&width=390&height=150&lang=ru_RU" /></a>
+      </p>
+
+      <p class="footer__copyright">© Новое литературное обозрение. 2025</p>
     </div>
   </div>
 </footer>

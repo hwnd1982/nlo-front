@@ -7,8 +7,8 @@ export interface IStore {
   scrollbar?: Scrollbar;
   yandexMapDidInit?: boolean;
   modals: Modal[];
-  modal?: ModalMethods; 
-  scrollDirection: "down"| "up";
+  modal?: ModalMethods;
+  scrollDirection: "down" | "up";
 }
 
 const store: IStore = {

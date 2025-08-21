@@ -1,3 +1,51 @@
 .header-tools {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 
+  @include breakpoint-down($md) {
+    gap: 1.6rem;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__link {
+    color: $icon;
+
+    &.button-icon {
+      width: 3rem;
+      height: 3rem;
+
+      @include breakpoint-down($md) {
+        width: 2.4rem;
+        height: 2.4rem;
+      }
+  
+      .icon {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+  
+  &__count {
+    position: absolute;
+    bottom: -0.6rem;
+    left: 50%;
+    transform: translate(-50%, 100%);
+    margin: 0;
+
+    font-size: 1.4rem;
+    line-height: 1;
+    text-align: center;
+    transition: $transition;
+
+    @include breakpoint-down($md) {
+      bottom: -0.5rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+    }
+  }
 }

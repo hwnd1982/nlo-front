@@ -1,14 +1,14 @@
 .icon {
-    display: block;
-    width: 2.4rem;
-    height: 2.4rem;
+  display: block;
+  width: 2.4rem;
+  height: 2.4rem;
 
-    &:not(&--fill--none) {
-        fill: currentColor;
-    }
+  &:not(&--fill--none) {
+    fill: currentColor;
+  }
 
-    &--fill--none {
-        fill: none;
-        stroke: currentColor;
-    }
+  &--fill--none {
+    fill: none;
+    stroke: currentColor;
+  }
 }

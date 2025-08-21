@@ -1,0 +1,26 @@
+{% set title = title ?: "" %}
+{% set content = content ?: '' %}
+
+{% set baseClasses = ['dropbox', 'js-dropbox'] %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<div class="{{ allClasses|join(" ") }}">
+  <button class="dropbox__head js-dropbox-trigger" type="button" {{ attributes }}>
+    <span>{{ title }}</span>
+    {%
+      include "@ui/icon/template.twig" with {
+      link: "dropdown",
+      width: 12,
+      heigth: 12,
+      }
+    %}
+  </button>
+  <div class="dropbox__wrapper js-dropbox-content">
+    {{ content }}
+  </div>
+</div>

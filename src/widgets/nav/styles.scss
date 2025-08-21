@@ -1,0 +1,53 @@
+.nav {
+  padding: 2rem 0;
+
+  @include breakpoint-down($md) {
+    padding: 1.4rem 0;
+  }
+
+  &__container {
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+
+    @include breakpoint-down($md) {
+      grid-template-columns: 100%;
+      gap: 1.6rem;
+    }
+  }
+
+  &__row {
+    display: contents;
+
+    @include breakpoint-down($md) {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+
+      & > .nav-dropbox {
+        position: static;
+        order: 1;
+      }
+
+      & > .nav-link {
+        order: 2;
+      }
+    }
+  }
+
+  &__item {
+  }
+
+  &__subjects {
+    order: 1;
+    grid-column: 1 / -1;
+
+    @include breakpoint-down($md) {
+      grid-column: auto;
+    }
+  }
+}

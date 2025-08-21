@@ -11,7 +11,7 @@ export function initHeaderScrolling() {
       if (!document.body.hasAttribute("data-body-scroll-fix")) {
         setScrollingState() || removeScrollingState();
       }
-    }, 30),
+    }, 30)
   );
 
   function setScrollingState() {
@@ -19,10 +19,7 @@ export function initHeaderScrolling() {
       header.classList.add(states.hidden);
     }
 
-    if (
-      scrollY > header.offsetHeight &&
-      window.store.scrollDirection === "down"
-    ) {
+    if (scrollY > header.offsetHeight && window.store.scrollDirection === "down") {
       header.classList.add(states.scroll);
       return true;
     }
@@ -34,11 +31,8 @@ export function initHeaderScrolling() {
     if (window.store.scrollDirection === "up") {
       header.classList.remove(states.hidden);
     }
-    
-    if (
-      window.store.scrollDirection === "up" &&
-      scrollY < header.offsetHeight
-    ) {
+
+    if (window.store.scrollDirection === "up" && scrollY < header.offsetHeight) {
       header.classList.remove(states.scroll);
       return true;
     }

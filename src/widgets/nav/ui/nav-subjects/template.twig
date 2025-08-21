@@ -1,0 +1,109 @@
+{%
+  set subjects = [
+  { content: "история", list: [
+  { content: "история России", href: "#" },
+  { content: "история идей", href: "#" },
+  { content: "новая история мира", href: "#" },
+  { content: "история науки", href: "#" },
+  { content: "личная история", href: "#" },
+  ], mode: "subject", line: "vertical", color: "yellow", id: "history",
+  },
+  { content: "антропология", list: [
+  { content: "историческая и культурная антропология", href: "#" },
+  { content: "история моды", href: "#" },
+  { content: "гендерные исследования", href: "#" },
+  { content: "урбанистика", href: "#" },
+  { content: "антропология повседневности", href: "#" },
+  { content: "история эмоций", href: "#" },
+  ], mode: "subject", line: "vertical", color: "yellow", id: "anthropology",
+  },
+  { content: "филология", list: [
+  { content: "история России", href: "#" },
+  { content: "история идей", href: "#" },
+  { content: "новая история мира", href: "#" },
+  { content: "история науки", href: "#" },
+  { content: "личная история", href: "#" },
+  ], mode: "subject", line: "vertical", color: "yellow", id: "philology",
+  },
+  { content: "социальные науки", list: [
+  { content: "историческая и культурная антропология", href: "#" },
+  { content: "история моды", href: "#" },
+  { content: "гендерные исследования", href: "#" },
+  { content: "урбанистика", href: "#" },
+  { content: "антропология повседневности", href: "#" },
+  { content: "история эмоций", href: "#" },
+  ], mode: "subject", line: "vertical", color: "yellow", id: "social-sciences",
+  },
+  { content: "искусство", list: [
+  { content: "история России", href: "#" },
+  { content: "история идей", href: "#" },
+  { content: "новая история мира", href: "#" },
+  { content: "история науки", href: "#" },
+  { content: "личная история", href: "#" },
+  ], mode: "subject", line: "vertical", color: "yellow", id: "art",
+  },
+  { content: "художественная словесность", list: [
+  { content: "историческая и культурная антропология", href: "#" },
+  { content: "история моды", href: "#" },
+  { content: "гендерные исследования", href: "#" },
+  { content: "урбанистика", href: "#" },
+  { content: "антропология повседневности", href: "#" },
+  { content: "история эмоций", href: "#" },
+  ], mode: "subject", line: "vertical", color: "yellow", id: "artistic-literature",
+  },
+  { content: "собрания сочинений", href: "#", line: "vertical", color: "yellow", },
+  { content: "энциклопедии и&nbsp;словари", href: "#", line: "vertical", color: "yellow", },
+  ]
+%}
+
+{% set baseClasses = ['nav-subjects', 'nav-dropbox', 'js-dropbox'] %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<div class="{{ allClasses|join(" ") }}">
+  {%
+    include "../nav-link/template.twig" with {
+    content: "темы",
+    color: "yellow",
+    classNames: "nav-dropbox__head js-dropbox-trigger",
+    } only
+  %}
+  <div class="nav-dropbox__wrapper js-dropbox-content">
+    <p class="nav-subjects__title">темы</p>
+    {% for item in subjects %}
+      {% if loop.index is odd %}
+        <div class="nav-subjects__column">
+      {% endif %}
+      {% if item.list is defined %}
+        {%
+          include "../nav-dropbox/template.twig" with {
+          id: item.id,
+          content: item.content,
+          list: item.list,
+          classNames: "nav-subjects__item",
+          mode: item.mode,
+          line: item.line,
+          color: item.color,
+          } only
+        %}
+      {% else %}
+        {%
+          include "../nav-link/template.twig" with {
+          content: item.content,
+          href: item.href,
+          line: item.line,
+          color: item.color,
+          classNames: "nav-subjects__item",
+          } only
+        %}
+      {% endif %}
+      {% if loop.index is even or loop.last %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

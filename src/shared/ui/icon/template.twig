@@ -1,12 +1,22 @@
-{% set classNames = classNames ? ["icon"]|merge([classNames]) : ["icon"] %}
-
 {% set width = width ?: "24" %}
 {% set height = height ?: "24" %}
+{% set fill = fill ?: false %}
+
+{% set baseClasses = ['icon'] %}
+{% if fill is defined and fill == false %}
+  {% set baseClasses = baseClasses|merge(['icon--fill--none']) %}
+{% endif %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
 
 <svg
-    class="{{ classNames|join(" ") }}"
-    width="{{ width }}"
-    height="{{ height }}"
+  class="{{ allClasses|join(" ") }}"
+  width="{{ width }}"
+  height="{{ height }}"
 >
-    <use xlink:href="#{{ link }}"></use>
+  <use xlink:href="#{{ link }}"></use>
 </svg>

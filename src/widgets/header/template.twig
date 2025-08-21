@@ -1,12 +1,31 @@
-<header class="header js-header" data-fixed-block>
+<header class="header js-header">
   <div class="container header__container">
     <div class="header__inner">
-      <p class="header__title">новое литературное обозрение</p>
-      {% include "./ui/burger/template.twig" with {} %}
-      {% include "@ui/logo/template.twig" %}
-      {% include "./ui/nav/template.twig" %}
-      {% include "./ui/search/template.twig" with {classNames: "header__search"} %}
-      {% include "./ui/tools/template.twig" %}
+      <div class="header__local">
+        <a href="#RU" class="header__local-link is-active">RU</a>
+        <a href="#EN" class="header__local-link">EN</a>
+      </div>
+
+      {% include "./ui/burger/template.twig" %}
+      <div class="header__menu js-mobile-menu">
+        <div class="header__top">
+          <a href="#" class="header__top-link">подписаться</a>
+          <a href="#" class="header__top-link header__top-link--mobile--hidden">связаться с нами</a>
+        </div>
+        <div class="header__nav">
+          {% include "./ui/nav/template.twig" %}
+          {% include "./ui/search/template.twig" %}
+        </div>
+      </div>
+
+      <div class="header__logo">
+        <p class="header__title">новое литературное обозрение</p>
+        {% include "@ui/logo/template.twig" %}
+      </div>
+
+      <div class="header__tools">
+        {% include "./ui/tools/template.twig" %}
+      </div>
     </div>
   </div>
 </header>

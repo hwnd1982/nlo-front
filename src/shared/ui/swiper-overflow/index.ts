@@ -1,12 +1,9 @@
-
 import { states } from "@shared/config/states";
 import Swiper from "swiper";
 import { Controller, FreeMode, Manipulation } from "swiper/modules";
 
 export function initSwiperOverflow(container: HTMLElement = document.body) {
-  const swipers = container.querySelectorAll<HTMLElement>(
-    ".js-swiper-overflow",
-  );
+  const swipers = container.querySelectorAll<HTMLElement>(".js-swiper-overflow");
 
   swipers.forEach((swiper) => {
     new Swiper(swiper, {

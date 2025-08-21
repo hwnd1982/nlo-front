@@ -1,4 +1,4 @@
 import "./styles.scss";
 
-import "@icons/basket.svg"
-import "@icons/user.svg"
+import "@icons/basket.svg";
+import "@icons/user.svg";

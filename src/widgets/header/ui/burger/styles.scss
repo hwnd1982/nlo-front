@@ -1,57 +1,44 @@
 .burger.button-icon {
   padding: 0;
-
-  @include breakpoint-up($lg) {
-    pointer-events: none;
-  }
-
-  @include breakpoint-down($lg) {
-    pointer-events: all;
-  }
-
+  
   & > .icon {
-    width: 4.4rem;
-    height: 4.4rem;
-    margin: -.4rem;
-    stroke: currentColor;
-    fill: none;
+    width: 3rem;
+    height: 3rem;
 
-    & > .line {
-      stroke-width: 2;
-      transition: stroke-dasharray $hover-transition, stroke-dashoffset $hover-transition;
-
-      &._top {
-        stroke-dasharray: 24 200;
-      }
-
-      &._middle {
-        stroke-dasharray: 24 200;
-      }
-
-      &._bottom {
-        stroke-dasharray: 24 200;
+  .group {
+      transition: .4s ease-in-out;
+    
+      & > line {
+        stroke-opacity: 0.15;
+        transition: .4s ease-in-out .2s;
       }
     }
   }
 
-  &._open {
-    pointer-events: none;
-    
-    & > .icon {
-      & > .line {
-        &._top {
-          stroke-dasharray: 32 200;
-          stroke-dashoffset: -110;
-        }
+  &:not(.is-open) > .icon {
+    .group:first-child {
+      transform: rotate(-45deg);
+      transform-origin: 50% 50%;
 
-        &._middle {
-          stroke-dashoffset: -38;
-        }
+      & > line:first-child {
+        transform: translate(0, 0);
+      }
 
-        &._bottom {
-          stroke-dasharray: 32 200;
-          stroke-dashoffset: -110;
-        }
+      & > line:last-child {
+        transform: translate(0, 0);
+      }
+    }
+
+    .group:last-child {
+      transform: rotate(45deg);
+      transform-origin: 50% 50%;
+
+      & > line:first-child {
+        transform: translate(0, 0);
+      }
+  
+      & > line:last-child {
+        transform: translate(0, 0);
       }
     }
   }
