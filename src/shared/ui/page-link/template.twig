@@ -1,0 +1,25 @@
+{% set href = href ?: "#" %}
+{% set content = content ?: '' %}
+
+{% set baseClasses = ['page-link'] %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<a
+  class="{{ allClasses|join(" ") }}"
+  {{ href ? "href=" ~ href }}
+  {{ attributes }}
+>
+  <span>{{ content }}</span>
+  {%
+    include "@ui/icon/template.twig" with {
+    link: "arrow-right",
+    width: 12,
+    heigth: 12,
+    }
+  %}
+</a>

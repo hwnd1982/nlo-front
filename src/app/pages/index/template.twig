@@ -4,8 +4,38 @@
 
 {% block title %}Список страниц{% endblock %}
 
-{% block content %}
+{%
+  set pages = [
+  {
+  name: "стартовая",
+  href: "main.html"
+  },
+  ]
+%}
 
+{% set pagesList %}
+<ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem">
+  {% for page in pages %}
+    <li>
+      {%
+        include "@ui/page-link/template.twig" with {
+        content: page.name,
+        href: page.href,
+        attributes: 'target="_blank"',
+        }
+      %}
+    </li>
+  {% endfor %}
+</ul>
+{% endset %}
+
+{% block content %}
+{%
+  include "@features/section/template.twig" with {
+  title: "cписок страниц",
+  content: pagesList,
+  }
+%}
 {% endblock %}
 
 {% block modals %}

@@ -1,0 +1,27 @@
+<article class="main-home-selling">
+  <h2 class="main-home-selling__title"><span>распродажа</span> в&nbsp;нашем магазине</h2>
+
+  <div class="main-home-selling__percent">
+    {%
+      include "@ui/icon/template.twig" with {
+      link: "percent-label",
+      width: 70,
+      height: 70,
+      fill: true,
+      }
+    %}
+  </div>
+
+  <p class="main-home-selling__info">
+    <span>Санкт-Петербург, Литейный проспект 60</span>
+    <span>пн–сб 11:00–19:00</span>
+    <span>обед 14:00–14:30</span>
+  </p>
+
+  {%
+    include "@ui/more-link/template.twig" with {
+    content: "подробнее",
+    size: "sm",
+    }
+  %}
+</article>

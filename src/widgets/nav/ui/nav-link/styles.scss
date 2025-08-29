@@ -30,7 +30,8 @@
 
     &--vertical {
       font-size: 1.7rem;
-      padding: 0.2rem 2.4rem 0 1rem;
+      // padding: 0.2rem 2.4rem 0 1rem;
+      padding: 0.2rem 0 0 1rem;
       border-left: 1rem solid currentColor;
 
       @include breakpoint-down($md) {

@@ -1,0 +1,21 @@
+{% set href = href ?: "#" %}
+{% set content = content ?: '' %}
+
+{% set baseClasses = ['more-link'] %}
+{% if size is defined and size %}
+  {% set baseClasses = baseClasses|merge(['more-link--size--' ~ size]) %}
+{% endif %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<a
+  class="{{ allClasses|join(" ") }}"
+  {{ href ? "href=" ~ href }}
+  {{ attributes }}
+>
+  <span>{{ content }}</span> &gt;
+</a>

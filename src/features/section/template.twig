@@ -1,0 +1,14 @@
+<section class="section">
+  <div class="container section__container">
+    <div class="section__inner">
+      {% if title %}
+        <div class="section__header">
+          <h2 class="section__title">{{ title }}</h2>
+        </div>
+      {% endif %}
+      <div class="section__content">
+        {{ content }}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+{% set mainHomeContent %}
+<div class="main-home">
+  <div class="main-home__slider swiper js-main-home-slider">
+    <div class="main-home__pagination js-main-home-pagination"></div>
+    <div class="main-home__navigation">
+      {%
+        include "@ui/button-icon/template.twig" with {
+        link: "arrow-prev",
+        width: 40,
+        hight: 40,
+        classNames: "main-home__button js-prev"
+        }
+      %}
+      {%
+        include "@ui/button-icon/template.twig" with {
+        link: "arrow-next",
+        width: 40,
+        hight: 40,
+        classNames: "main-home__button js-next"
+        }
+      %}
+    </div>
+    <ul class="main-home__list swiper-wrapper">
+      {% for item in 1..4 %}
+        <li class="main-home__item swiper-slide">
+          {% include "./ui/slide/template.twig" %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% include "./ui/selling/template.twig" %}
+</div>
+{% endset %}
+
+{% include "@features/section/template.twig" with { content: mainHomeContent } %}

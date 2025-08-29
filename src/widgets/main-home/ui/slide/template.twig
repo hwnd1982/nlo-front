@@ -1,0 +1,21 @@
+<article class="main-home-slide">
+  <h2 class="main-home-slide__title">бестселлер</h2>
+
+  {%
+    include "@ui/more-link/template.twig" with {
+    content: "подробнее",
+    size: "sm",
+    classNames: "main-home-slide__link"
+    }
+  %}
+
+  <picture>
+    <source media="(min-width: 768px)" data-srcset="./assets/images/main-home/img-01.jpg">
+    <img
+      data-src="./assets/images/main-home/img-01-sm.jpg"
+      data-srcset="./assets/images/main-home/img-01-sm@2x.jpg 2x"
+      alt="Остров концентрированного счастья"
+      class="main-home-slide__img lazy"
+    >
+  </picture>
+</article>

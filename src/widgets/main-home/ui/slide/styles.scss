@@ -1,0 +1,63 @@
+.main-home-slide {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  gap: 2rem;
+  z-index: 1;
+  min-height: 40rem;
+  overflow: hidden;
+
+  &__title {
+    padding: 1rem 0;
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 4rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+    grid-column: -2;
+    margin: 0;
+    align-self: start;
+    justify-self: start;
+  }
+
+  &__link {
+    padding: 2rem 1.6rem 2.2rem;
+    left: 1.6rem;
+    bottom: 2rem;
+    align-self: end;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+    }
+  }
+
+  picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+  }
+
+  @include breakpoint-up($hover-screen) {
+    &__link:hover ~ picture > &__img {
+      transform: scale(1.05);
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: $transition;
+  }
+}
