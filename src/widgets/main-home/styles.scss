@@ -3,15 +3,24 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
 
+    @include breakpoint-down($xl) {
+      grid-template-columns: auto;
+    }
+
 		&__slider {
       width: 100%;
       grid-column: 1 / 4;
+
+      @include breakpoint-down($xl) {
+        grid-column: auto;
+      }
 		}
 
     &__pagination {
       position: absolute;
       left: 50%;
       bottom: 2rem;
+      transform: translateX(-50%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -71,10 +80,18 @@
 
       &:first-child {
         left: 1.6rem;
+
+        @include breakpoint-down($xl) {
+          left: 1rem;
+        }
       }
 
       &:last-child {
         right: 1.6rem;
+
+        @include breakpoint-down($xl) {
+          right: 1rem;
+        }
       }
 
       .icon {
@@ -85,6 +102,10 @@
 
     .main-home-selling {
       grid-column: 4;
+
+      @include breakpoint-down($xl) {
+        grid-column: 1 / -1;
+      }
     }
 }
 

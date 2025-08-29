@@ -4,6 +4,8 @@
 @include font-face("TTInterphasesProTrial", "TTInterphasesProTrial/TTInterphasesProTrial-Regular", 400);
 @include font-face("TTInterphasesProTrial", "TTInterphasesProTrial/TTInterphasesProTrial-Medium", 500);
 @include font-face("TTInterphasesProTrial", "TTInterphasesProTrial/TTInterphasesProTrial-Bold", 700);
+@include font-face("Georgia", "Georgia/Georgia-Regular", 400);
+@include font-face("Georgia", "Georgia/Georgia-Bold", 700);
 
 * {
   box-sizing: border-box;
